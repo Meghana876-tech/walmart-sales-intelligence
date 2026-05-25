@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Walmart Sales Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bogart:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #0071CE;
+      --yellow: #FFC220;
+      --dark-blue: #004F9A;
+      --light-blue: #E8F4FF;
+      --white: #FFFFFF;
+      --grey: #F4F6F8;
+      --dark: #1A1A2E;
+      --text: #2C3E50;
+      --muted: #6B7C93;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--grey);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--blue);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,113,206,0.3);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .spark {
+      font-size: 28px;
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin {
+      0%  { transform: rotate(0deg); }
+      100%{ transform: rotate(360deg); }
+    }
+
+    .brand-text {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .brand-text span { color: var(--yellow); }
+
+    .nav-links { display: flex; gap: 8px; }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover { background: rgba(255,255,255,0.15); }
+    .nav-links a.active { background: var(--yellow); color: var(--dark); font-weight: 600; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--dark-blue) 60%, #001F5B 100%);
+      color: white;
+      padding: 100px 40px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 600px;
+      height: 600px;
+      background: rgba(255,194,32,0.08);
+      border-radius: 50%;
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+      animation: pulse 5s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-logo {
+      font-size: 64px;
+      margin-bottom: 16px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero h1 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span { color: var(--yellow); }
+
+    .hero-tagline {
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 16px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      max-width: 560px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .hero-stat {
+      text-align: center;
+      animation: fadeUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-stat:nth-child(1) { animation-delay: 0.1s; }
+    .hero-stat:nth-child(2) { animation-delay: 0.2s; }
+    .hero-stat:nth-child(3) { animation-delay: 0.3s; }
+    .hero-stat:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-stat-num {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--yellow);
+      display: block;
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero-divider {
+      width: 1px;
+      height: 50px;
+      background: rgba(255,255,255,0.2);
+      align-self: center;
+    }
+
+    .btn-view {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--yellow);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 8px 30px rgba(255,194,32,0.4);
+      letter-spacing: 0.5px;
+    }
+
+    .btn-view:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(255,194,32,0.6);
+      background: #FFD040;
+    }
+
+    .btn-arrow { font-size: 20px; transition: transform 0.3s; }
+    .btn-view:hover .btn-arrow { transform: translateX(5px); }
+
+    /* SECTIONS */
+    .section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--light-blue);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .section-title span { color: var(--blue); }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* ABOUT WALMART */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+
+    .about-text p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-text p strong { color: var(--blue); }
+
+    .about-image {
+      background: linear-gradient(135deg, var(--blue), var(--dark-blue));
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      color: white;
+    }
+
+    .about-image .big-icon { font-size: 80px; margin-bottom: 16px; }
+    .about-image h3 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    .about-image p { font-size: 14px; color: rgba(255,255,255,0.7); }
+
+    /* WALMART FACTS */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    .fact-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 24px;
+      border-top: 4px solid var(--blue);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .fact-card:nth-child(even) { border-top-color: var(--yellow); }
+
+    .fact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px rgba(0,113,206,0.15);
+    }
+
+    .fact-icon { font-size: 32px; margin-bottom: 12px; }
+    .fact-num {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .fact-card:nth-child(even) .fact-num { color: #E6A800; }
+    .fact-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    /* PROJECT OVERVIEW */
+    .project-box {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--dark-blue) 100%);
+      border-radius: 24px;
+      padding: 50px;
+      color: white;
+      margin-bottom: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-box::after {
+      content: '📊';
+      position: absolute;
+      right: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 120px;
+      opacity: 0.1;
+    }
+
+    .project-box h3 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .project-box p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .project-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .project-stat { text-align: left; }
+    .project-stat-num {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--yellow);
+      display: block;
+    }
+    .project-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* DATASET TABLE */
+    .dataset-table {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      margin-bottom: 60px;
+    }
+
+    .dataset-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .dataset-table th {
+      background: var(--blue);
+      color: white;
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .dataset-table td {
+      padding: 16px 20px;
+      font-size: 14px;
+      border-bottom: 1px solid #F0F4F8;
+      color: var(--text);
+    }
+
+    .dataset-table tr:last-child td { border-bottom: none; }
+    .dataset-table tr:hover td { background: var(--light-blue); }
+
+    .file-badge {
+      display: inline-block;
+      background: var(--light-blue);
+      color: var(--blue);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .rows-badge {
+      display: inline-block;
+      background: #FFF8E6;
+      color: #B8860B;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 60px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      margin-bottom: 80px;
+    }
+
+    .cta-section h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .cta-section h2 span { color: var(--blue); }
+
+    .cta-section p {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--blue);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 8px 24px rgba(0,113,206,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(0,113,206,0.4);
+      background: var(--dark-blue);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--blue);
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 2px solid var(--blue);
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--light-blue);
+      transform: translateY(-3px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--blue);
+      color: white;
+      text-align: center;
+      padding: 32px 40px;
+    }
+
+    footer .spark-row { font-size: 24px; margin-bottom: 8px; }
+    footer p { font-size: 14px; color: rgba(255,255,255,0.7); }
+    footer p strong { color: var(--yellow); }
+
+    /* DIVIDER */
+    .full-divider {
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--yellow), var(--blue));
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 32px; }
+      .hero-stats { gap: 20px; }
+      .hero-divider { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-stats { gap: 20px; }
+      .section { padding: 60px 20px; }
+      nav { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">
+    <span class="spark">⭐</span>
+    <span class="brand-text">WAL<span>MART</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="active">🏠 Home</a>
+    <a href="dashboard.html">📊 Dashboard</a>
+  </div>
+</nav>
+
+<div class="full-divider"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-logo">🛒</div>
+    <p class="hero-tagline">Save Money. Live Better.</p>
+    <h1>WAL<span>MART</span></h1>
+    <p class="hero-sub">America's largest retail corporation — serving millions of customers across 19 countries with everyday low prices and an unmatched product range.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">$650B</span>
+        <span class="hero-stat-label">Annual Revenue</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">10,500+</span>
+        <span class="hero-stat-label">Stores Worldwide</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">2.1M</span>
+        <span class="hero-stat-label">Employees</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">19</span>
+        <span class="hero-stat-label">Countries</span>
+      </div>
+    </div>
+
+    <a href="dashboard.html" class="btn-view">
+      View Sales Dashboard <span class="btn-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT WALMART -->
+<div class="section">
+  <span class="section-tag">About</span>
+  <h2 class="section-title">Who is <span>Walmart?</span></h2>
+  <p class="section-desc">The world's largest retailer with a mission to save people money so they can live better.</p>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        <strong>Walmart Inc.</strong> is an American multinational retail corporation that operates a chain of hypermarkets, discount department stores, and grocery stores. Founded by <strong>Sam Walton in 1962</strong> in Rogers, Arkansas, Walmart has grown to become the world's largest company by revenue.
+      </p>
+      <p>
+        Walmart operates under <strong>46 different names</strong> in various countries. In the United States, it operates as Walmart, while in other countries it trades as Flipkart (India), Asda (UK), Seiyu (Japan), and Best Price (India wholesale).
+      </p>
+      <p>
+        The company is known for its <strong>Every Day Low Prices (EDLP)</strong> strategy — keeping prices consistently low rather than relying on sales and promotions. This approach has made Walmart the go-to destination for budget-conscious shoppers across America.
+      </p>
+      <p>
+        Walmart serves over <strong>230 million customers</strong> each week through its physical stores and growing e-commerce platform, making it a cornerstone of American retail culture.
+      </p>
+    </div>
+    <div class="about-image">
+      <div class="big-icon">🏪</div>
+      <h3>Founded in 1962</h3>
+      <p>Rogers, Arkansas, USA<br/>by Sam Walton</p>
+    </div>
+  </div>
+
+  <!-- FACTS -->
+  <div class="facts-grid">
+    <div class="fact-card">
+      <div class="fact-icon">📅</div>
+      <div class="fact-num">1962</div>
+      <div class="fact-label">Year Founded</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-icon">🌍</div>
+      <div class="fact-num">19</div>
+      <div class="fact-label">Countries Operating</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-icon">🏪</div>
+      <div class="fact-num">10,500+</div>
+      <div class="fact-label">Stores Worldwide</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-icon">👥</div>
+      <div class="fact-num">2.1M</div>
+      <div class="fact-label">Total Employees</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-icon">💰</div>
+      <div class="fact-num">$650B</div>
+      <div class="fact-label">Annual Revenue</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-icon">🛒</div>
+      <div class="fact-num">230M</div>
+      <div class="fact-label">Weekly Customers</div>
+    </div>
+  </div>
+
+  <!-- PROJECT BOX -->
+  <div class="project-box">
+    <h3>📊 About This Project</h3>
+    <p>
+      This dashboard analyzes Walmart's historical retail sales data provided through the Kaggle competition — "Walmart Recruiting: Store Sales Forecasting". The goal is to explore store performance, holiday impacts, department trends, and external economic factors that influence weekly sales across 45 Walmart stores from 2010 to 2012.
+    </p>
+    <div class="project-stats">
+      <div class="project-stat">
+        <span class="project-stat-num">4,21,570</span>
+        <span class="project-stat-label">Total Records</span>
+      </div>
+      <div class="project-stat">
+        <span class="project-stat-num">45</span>
+        <span class="project-stat-label">Stores</span>
+      </div>
+      <div class="project-stat">
+        <span class="project-stat-num">99</span>
+        <span class="project-stat-label">Departments</span>
+      </div>
+      <div class="project-stat">
+        <span class="project-stat-num">3 Years</span>
+        <span class="project-stat-label">2010 – 2012</span>
+      </div>
+      <div class="project-stat">
+        <span class="project-stat-num">5</span>
+        <span class="project-stat-label">Datasets</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATASET TABLE -->
+  <span class="section-tag">Datasets</span>
+  <h2 class="section-title" style="margin-bottom:24px;">Data <span>Overview</span></h2>
+
+  <div class="dataset-table">
+    <table>
+      <thead>
+        <tr>
+          <th>File Name</th>
+          <th>Rows</th>
+          <th>Columns</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="file-badge">📄 train.csv</span></td>
+          <td><span class="rows-badge">4,21,570</span></td>
+          <td>5</td>
+          <td>Historical weekly sales per store & department — the main training data</td>
+        </tr>
+        <tr>
+          <td><span class="file-badge">📄 test.csv</span></td>
+          <td><span class="rows-badge">1,15,000</span></td>
+          <td>4</td>
+          <td>Future weeks to predict — same as train but without Weekly_Sales</td>
+        </tr>
+        <tr>
+          <td><span class="file-badge">📄 features.csv</span></td>
+          <td><span class="rows-badge">8,190</span></td>
+          <td>12</td>
+          <td>External factors: temperature, fuel price, CPI, unemployment, markdowns</td>
+        </tr>
+        <tr>
+          <td><span class="file-badge">📄 stores.csv</span></td>
+          <td><span class="rows-badge">45</span></td>
+          <td>3</td>
+          <td>Store type (A, B, C) and size in square feet</td>
+        </tr>
+        <tr>
+          <td><span class="file-badge">📄 sampleSubmission.csv</span></td>
+          <td><span class="rows-badge">115060</span></td>
+          <td>2</td>
+          <td>Answer format: Store_Dept_Date → Weekly_Sales prediction</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Ready to Explore the <span>Dashboard?</span></h2>
+    <p>Dive into 6 sections of interactive charts and data insights from Walmart's retail operations.</p>
+    <div class="cta-buttons">
+      <a href="dashboard.html" class="btn-primary">📊 View Dashboard →</a>
+      <a href="https://www.kaggle.com/competitions/walmart-recruiting-store-sales-forecasting" target="_blank" class="btn-secondary">🔗 Kaggle Dataset</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="full-divider"></div>
+<footer>
+  <div class="spark-row">⭐ ⭐ ⭐</div>
+  <p>Walmart Sales Intelligence Dashboard</p>
+  <p>Analyzed by <strong>Meghana B</strong> | BCA 2nd Year | Jyoti Nivas College, Bangalore | 2026</p>
+  <p style="margin-top:8px; font-size:12px; color:rgba(255,255,255,0.5);">Data Source: Kaggle — Walmart Recruiting Store Sales Forecasting Competition</p>
+</footer>
+
+</body>
+</html>
